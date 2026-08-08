@@ -1,0 +1,142 @@
+@model IEnumerable<CasoPractico1.Abstracciones.ModelosParaUI.Habitaciones.HabitacionesDto>
+@using CasoPractico1.Abstracciones.Habitaciones
+
+@{
+    ViewBag.Title = "Index";
+}
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-warning" role="alert">
+        @TempData["Mensaje"]
+    </div>
+}
+
+<h2>Reservas Disponibles</h2>
+
+<div class="form-group row">
+    <label for="idDeLaReservaABuscar" class="col-sm-2 col-form-label">ID de Reserva</label>
+    <div class="col-sm-6">
+        <input type="number" id="idDeLaReservaABuscar" class="form-control" min="1" placeholder="Ej: 1" />
+    </div>
+    <div class="col-sm-4">
+        <button type="button" id="botonBuscarReserva" class="btn btn-primary">Buscar</button>
+    </div>
+</div>
+
+<div id="mensajeReservaNoEncontrada" class="alert alert-warning d-none" role="alert">
+    Estimado usuario, no se ha encontrado la reserva, favor realice una.
+</div>
+
+
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.nombre)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.cantHuespedes)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.cantCamas)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.cantBanos)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ubicacion)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.costoLimpieza)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.costoReserva)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.tipoHabitacion)
+        </th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.nombre)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.cantHuespedes)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.cantCamas)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.cantBanos)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ubicacion)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.costoLimpieza)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.costoReserva)
+            </td>
+            <td>
+                @TipoDeHabitacionHelper.ObtenerNombre(item.tipoHabitacion)
+            </td>
+            <td>
+                @Html.ActionLink(
+                    "Reservar",
+                    "Create",
+                    new { id_habitacion = item.id, p_costoreserva = item.costoReserva, p_costolimpieza = item.costoLimpieza },
+                    new { @class = "btn btn-sm btn-primary" }
+                )
+            </td>
+
+        </tr>
+    }
+
+</table>
+
+<div class="modal fade" id="modalDetalleReserva" tabindex="-1" aria-labelledby="modalDetalleReservaLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalDetalleReservaLabel">Detalle de la Reserva</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body" id="modalDetalleReservaBody">
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('#botonBuscarReserva').on('click', function () {
+                var idDeLaReservaABuscar = $('#idDeLaReservaABuscar').val();
+                $('#mensajeReservaNoEncontrada').addClass('d-none');
+
+                if (!idDeLaReservaABuscar) {
+                    return;
+                }
+
+                $.ajax({
+                    url: '@Url.Action("BuscarParcial", "Reserva")',
+                    type: 'GET',
+                    data: { idDeLaReservaABuscar: idDeLaReservaABuscar },
+                    success: function (html) {
+                        $('#modalDetalleReservaBody').html(html);
+                        var modal = new bootstrap.Modal(document.getElementById('modalDetalleReserva'));
+                        modal.show();
+                    },
+                    error: function () {
+                        $('#mensajeReservaNoEncontrada').removeClass('d-none');
+                    }
+                });
+            });
+        });
+    </script>
+}

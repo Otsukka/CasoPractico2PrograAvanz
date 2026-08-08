@@ -1,0 +1,43 @@
+@model CasoPractico1.Abstracciones.ModelosParaUI.Habitaciones.ReservaDto
+@using CasoPractico1.Abstracciones.Habitaciones
+
+<dl class="row">
+    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.NombreDeLaPersona)</dt>
+    <dd class="col-sm-8">@Html.DisplayFor(model => model.NombreDeLaPersona)</dd>
+
+    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Telefono)</dt>
+    <dd class="col-sm-8">@Html.DisplayFor(model => model.Telefono)</dd>
+
+    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Correo)</dt>
+    <dd class="col-sm-8">@Html.DisplayFor(model => model.Correo)</dd>
+
+    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Identificacion)</dt>
+    <dd class="col-sm-8">@Html.DisplayFor(model => model.Identificacion)</dd>
+
+    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.FechaNacimiento)</dt>
+    <dd class="col-sm-8">@Html.DisplayFor(model => model.FechaNacimiento)</dd>
+
+    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Direccion)</dt>
+    <dd class="col-sm-8">@Html.DisplayFor(model => model.Direccion)</dd>
+
+    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.codigoHabitacion)</dt>
+    <dd class="col-sm-8">@Html.DisplayFor(model => model.codigoHabitacion)</dd>
+
+    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.tipoHabitacion)</dt>
+    <dd class="col-sm-8">@TipoDeHabitacionHelper.ObtenerNombre(Model.tipoHabitacion)</dd>
+
+    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.cantHuespedes)</dt>
+    <dd class="col-sm-8">@Html.DisplayFor(model => model.cantHuespedes)</dd>
+
+    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.montoTotal)</dt>
+    <dd class="col-sm-8">@Model.montoTotal.ToString("C")</dd>
+
+    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.FechaInicioReserva)</dt>
+    <dd class="col-sm-8">@Html.DisplayFor(model => model.FechaInicioReserva)</dd>
+
+    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.FechaFinReserva)</dt>
+    <dd class="col-sm-8">@Html.DisplayFor(model => model.FechaFinReserva)</dd>
+
+    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.FechaDeRegistro)</dt>
+    <dd class="col-sm-8">@Html.DisplayFor(model => model.FechaDeRegistro)</dd>
+</dl>

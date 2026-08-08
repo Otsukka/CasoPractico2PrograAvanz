@@ -1,0 +1,38 @@
+@model CasoPractico1.Abstracciones.ModelosParaUI.Habitaciones.HabitacionesDto
+@using CasoPractico1.Abstracciones.Habitaciones
+
+@{
+    ViewBag.Title = "Eliminar Habitación";
+}
+
+<h2>Eliminar Habitación</h2>
+
+<div class="alert alert-warning">
+    ¿Está seguro que desea eliminar esta habitación? Dejará de estar disponible para nuevas reservas,
+    pero se conservará el historial de las reservas ya realizadas.
+</div>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.codigo)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.codigo)</dd>
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.nombre)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.nombre)</dd>
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.ubicacion)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.ubicacion)</dd>
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.tipoHabitacion)</dt>
+        <dd class="col-sm-9">@TipoDeHabitacionHelper.ObtenerNombre(Model.tipoHabitacion)</dd>
+    </dl>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.id, new { name = "idDelaHabitacionABuscar" })
+        <input type="submit" value="Eliminar" class="btn btn-danger" />
+        @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-secondary" })
+    }
+</div>

@@ -1,0 +1,22 @@
+@model CasoPractico1.Abstracciones.ModelosParaUI.Habitaciones.ReservaDto
+
+@{
+    ViewBag.Title = "Detalle de la Reserva";
+}
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success" role="alert">
+        @TempData["Mensaje"]
+    </div>
+}
+
+<h2>Detalle de la Reserva</h2>
+
+<div>
+    <hr />
+    @Html.Partial("_DetalleReserva")
+</div>
+<p>
+    @Html.ActionLink("Volver a la lista", "Index")
+</p>

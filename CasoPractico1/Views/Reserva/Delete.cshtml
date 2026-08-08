@@ -1,0 +1,24 @@
+@model CasoPractico1.Abstracciones.ModelosParaUI.Habitaciones.ReservaDto
+
+@{
+    ViewBag.Title = "Eliminar Reserva";
+}
+
+<h2>Eliminar Reserva</h2>
+
+<div class="alert alert-warning">
+    ¿Está seguro que desea eliminar esta reserva? Esta acción no se puede deshacer.
+</div>
+
+<div>
+    <hr />
+    @Html.Partial("_DetalleReserva")
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="idDeLaReservaABuscar" value="@ViewBag.IdDeLaReserva" />
+        <input type="submit" value="Eliminar" class="btn btn-danger" />
+        @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-secondary" })
+    }
+</div>
